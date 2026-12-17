@@ -4,6 +4,16 @@
 
 mock_provider "github" {}
 
+# github_team's id is always a numeric string in real usage (the mock's
+# default placeholder isn't, which breaks type-checking anywhere that
+# numeric id flows into a TypeInt field, e.g. reviewers.teams).
+override_resource {
+  target = github_team.pi_update_approvers
+  values = {
+    id = "900001"
+  }
+}
+
 run "homelab_woodpecker_is_archived_everything_else_is_not" {
   command = plan
 
